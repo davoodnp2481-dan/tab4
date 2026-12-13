@@ -122,7 +122,7 @@ class TeacherObserver(private val clock: () -> Long = System::currentTimeMillis,
             val (pid, pt) = partners.first()
             return Diagnosis("mismatch:${w.key}", "ْاِتِصالِ غیرِمَعْمول", "تِرْمینال $t ${p.title}", id, p.title, t,
                 "این سیم با رَوِشِ مَعْمولِ این دَرْس فَرْقْ دارَد وَ مُمْکِن اَست دُرُست نَباشَد.",
-                listOf("ْدَر این دَرس تِرْمینال $t ${p.title} مًعْمولاً بِه ${c.title(pid)} ${if (pt =="*") ""else pt} وَصْل می‌شَوَد، نه ${q.title} $ot"), 0.4f,
+                listOf("ْدَر این دَرس تِرْمینال $t ${p.title} مًعْمولاً بِه ${c.title(pid)} ${if (pt == "*") "" else pt} وَصْل می‌شَوَد، نه ${q.title} $ot"), 0.4f,
                 "مَسیرِ فاز را از اِبْتِدا دوبارهِ دُنْبال کُن.", "ِتَرْتیبِ قَرار گِرِفْتًنِ قَطِعاتْ دَر مَسیر فَرْمانْ مُهِمْ اَست.", "اِبْتِدا اِین قِسْمَتْ را بَرْرِسی کُن: ترمینال $t ${p.title} بِه کُجا بایَدْ بِرِسَد؟",
                 Severity.NOTICE, DiagClass.MISTAKE, KnowledgeBase.topicOfPart(p.kind), listOf(HighlightTarget.Terminal(id, t)))
         }
