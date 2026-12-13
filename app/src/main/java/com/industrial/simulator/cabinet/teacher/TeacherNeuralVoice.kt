@@ -110,7 +110,7 @@ class NeuralVoiceSlot(
             tokens = File(p.dir, "tokens.txt").path,
             dataDir = File(p.dir, "espeak-ng-data").path,
         )
-        val cfg = OfflineTtsConfig(model = OfflineTtsModelConfig(vits = vits, numThreads = 2, debug = false, provider = "cpu"))
+        val cfg = OfflineTtsConfig(model = OfflineTtsModelConfig(vits = vits, numThreads = Runtime.getRuntime().availableProcessors().coerceIn(3, 4), debug = false, provider = "cpu"))
         return OfflineTts(assetManager = null, config = cfg).also { tts = it; loadedPack = p.id; stage("ok-loaded") }
     }
 

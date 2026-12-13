@@ -33,6 +33,26 @@ class KnowledgeAndSpeechTextTest {
         assertFalse(Regex("[A-Za-z0-9]").containsMatchIn(n("کنتاکت NO و A1 و 13-14 و 95 و 96 و KM1")))
     }
 
+    @Test fun commonPersianWordsAndElectricalTermsReceivePronunciationMarks() {
+        val spoken = SpeechNormalizer.normalize("کنتاکتور درست است و اتصال کوتاه در مدار فرمان رخ می‌دهد.")
+        assertTrue("کنتاکتور must be pronounced with short vowels", spoken.contains("کُنتاکتُر"))
+        assertTrue("درست must be pronounced dorost", spoken.contains("دُرُست"))
+        assertTrue("connection must carry pronunciation marks", spoken.contains("اِتِّصال"))
+        assertTrue("circuit must carry pronunciation marks", spoken.contains("مَدار"))
+        assertTrue("speech copy must retain diacritics", Regex("[َُِّْ]").containsMatchIn(spoken))
+    }
+
+    @Test fun automaticTeacherGapIsShortEnoughForResponsiveFeedback() {
+        val rules = TeacherRules { Intervention.MEDIUM }
+        assertTrue("automatic teacher feedback should not wait five seconds", rules.minGapMs <= 1500L)
+        assertTrue(rules.settleMs <= 1000L)
+    }
+
+    @Test fun formerSlowDefaultIsRaisedToNaturalSpeakingSpeed() {
+        val speed = SpeechNormalizer.prosody(Tone.CALM, 0.9f, 0, false).first
+        assertTrue("legacy 0.9 speed should no longer sound slow", speed > 1.0f)
+    }
+
     @Test fun chunksKeepPauses() {
         val c = SpeechNormalizer.chunks("سلام. این یک تست است؟ بله!")
         assertEquals(3, c.size); assertTrue(c.all { it.pauseMs > 0 })

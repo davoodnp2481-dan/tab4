@@ -6,13 +6,13 @@ package com.industrial.simulator.cabinet.teacher
  */
 class TeacherRules(private val intervention: () -> Intervention = { Intervention.MEDIUM }) {
     /** Quiet time after the last utterance before another automatic one may start. */
-    val minGapMs get() = when (intervention()) { Intervention.LOW -> 9000L; Intervention.MEDIUM -> 5000L; Intervention.HIGH -> 3000L }
+    val minGapMs get() = when (intervention()) { Intervention.LOW -> 2200L; Intervention.MEDIUM -> 1300L; Intervention.HIGH -> 800L }
 
     /** The same topic is not explained again inside this window (unless the student asks). */
     val topicCooldownMs get() = when (intervention()) { Intervention.LOW -> 180_000L; Intervention.MEDIUM -> 90_000L; Intervention.HIGH -> 45_000L }
 
     /** A minor mistake is only commented on after the student has stopped acting for this long. */
-    val settleMs get() = when (intervention()) { Intervention.LOW -> 3500L; Intervention.MEDIUM -> 2200L; Intervention.HIGH -> 1500L }
+    val settleMs get() = when (intervention()) { Intervention.LOW -> 1300L; Intervention.MEDIUM -> 900L; Intervention.HIGH -> 600L }
 
     /** More than [burstEvents] actions inside [burstWindowMs] = the student is working fast: do not interrupt. */
     val burstEvents = 6
