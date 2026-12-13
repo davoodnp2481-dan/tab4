@@ -25,7 +25,7 @@ class KnowledgeAndSpeechTextTest {
     @Test fun technicalTermsAreSpokenInPersian() {
         fun n(s: String) = SpeechNormalizer.normalize(s)
         assertEquals("ان او", n("NO")); assertEquals("ان سی", n("NC"))
-        assertEquals("ای یک", n("A1")); assertEquals("ای دو", n("A2"))
+        assertEquals("ای یِک", n("A1")); assertEquals("ای دو", n("A2"))
         assertTrue(n("ترمینال 13").contains("سیزده")); assertTrue(n("ترمینال ۱۴").contains("چهارده"))
         assertTrue(n("95-96").contains("نود و پنج تا نود و شش"))
         assertTrue(n("ولتاژ 380V").contains("سیصد و هشتاد ولت"))
